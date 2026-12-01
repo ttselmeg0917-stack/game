@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSYCHE CHARTS — Сэтгэл судлал ба таны мэргэжил</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="frame">
+  <header class="hero">
+    <div class="hero-art">
+      <div class="brain"></div>
+      <div class="beam"></div>
+      <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    </div>
+    <div class="topbar">
+      <div>
+        <div class="logo"><b>PSYCHE</b> CHARTS</div>
+        <div class="tagline">Сэтгэл судлал ба таны мэргэжлийн тасралтгүй шинжилгээ</div>
+      </div>
+      <div class="top-right"><button class="start-btn" id="startGames">▶ ТОГЛООМ ЭХЛҮҮЛЭХ</button><span class="burger">☰</span></div>
+    </div>
+    <div class="hero-actions">
+      <div><span id="favBtn" class="link">♡ ДУРТАЙД НЭМЭХ</span><span class="link" id="resetBtn">⟲ ДАХИН ЭХЛЭХ</span></div>
+      <div><span class="link" id="howBtn">ЗААВАР ↗</span></div>
+    </div>
+  </header>
+
+  <section class="card">
+    <div class="icon">Ψ</div>
+    <div class="title">
+      <h1>Сэтгэл судлал ба таны мэргэжил</h1>
+      <div class="tags"><span>QUIZ</span><span>RIASEC</span><span>МЭРГЭЖИЛ</span><span>ТЕСТ</span><span>ТОГЛООМ</span></div>
+    </div>
+    <div class="stat"><small>Одоогийн оноо</small><strong id="score">0</strong></div>
+    <div class="stat"><small>Цуврал (streak)</small><strong id="streak">0</strong></div>
+    <div class="stat"><small>Бүх үеийн дээд</small><strong id="best">0</strong></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2 id="panelTitle">Тоглоомын горим сонгох</h2>
+      <div class="tabs">
+        <button class="tab active" data-mode="quiz">МЭДЛЭГ</button>
+        <button class="tab" data-mode="career">МЭРГЭЖИЛ</button>
+        <span class="range" id="progress">0 / 0</span>
+      </div>
+    </div>
+
+    <div id="stage" class="stage"></div>
+
+    <div class="chart-wrap">
+      <svg id="chart" viewBox="0 0 1000 110" preserveAspectRatio="none"></svg>
+      <div class="chart-labels" id="chartLabels"></div>
+    </div>
+  </section>
+
+  <section class="table">
+    <div class="row head"><span>ТОГЛОЛТ ▾</span><span>ОНОО</span><span>ӨСӨЛТ</span><span>ҮР ДҮН</span></div>
+    <div id="history"></div>
+  </section>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <h3>Заавар</h3>
+    <p><b>МЭДЛЭГ</b> — Сэтгэл судлалын 10 асуулт. Асуулт бүрт 15 секунд. Хурдан зөв хариулбал илүү оноо, дараалан зөв хариулбал цуврал нэмэгдэнэ.</p>
+    <p><b>МЭРГЭЖИЛ</b> — Холландын RIASEC онолд суурилсан 12 асуулт. Төгсгөлд таны зан төлөвт тохирох мэргэжлүүдийг график хэлбэрээр харуулна.</p>
+    <button class="btn" id="closeModal">Ойлголоо</button>
+  </div>
+</div>
+<div id="hub" class="hub hidden">
+  <div class="hub-box">
+    <div class="hub-head"><h3>Тоглоом сонгох</h3><span class="x" id="hubClose">✕</span></div>
+    <div class="hub-grid">
+      <div class="game-card" data-go="quiz">
+        <div class="gc-art a1">🧠</div>
+        <h4>Мэдлэгийн сорил</h4><p>Сэтгэл судлалын 10 асуулт · цагтай</p>
+        <div class="tags"><span>QUIZ</span><span>15 СЕК</span></div>
+      </div>
+      <div class="game-card" data-go="career">
+        <div class="gc-art a2">🧭</div>
+        <h4>Мэргэжил тодорхойлогч</h4><p>RIASEC тест · 12 асуулт</p>
+        <div class="tags"><span>RIASEC</span><span>МЭРГЭЖИЛ</span></div>
+      </div>
+      <div class="game-card" data-go="detective">
+        <div class="gc-art a3">🕵</div>
+        <h4>Mind Detective</h4><p>Сэжүүр цуглуулж, 4 хэрэг шийд</p>
+        <div class="tags"><span>МӨРДӨГЧ</span><span>4 ХЭРЭГ</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

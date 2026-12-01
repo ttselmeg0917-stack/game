@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mind Detective — Сэтгэл судлалын мөрдөгч</title>
+<link rel="stylesheet" href="detective.css">
+</head>
+<body>
+<div class="frame">
+  <!-- ДЭЭД: оноо ба явц -->
+  <header class="top">
+    <div>
+      <div class="logo"><a href="index.html" class="back">← НҮҮР</a> <b>MIND</b> DETECTIVE</div>
+      <div class="tagline">Сэтгэл судлалын мөрдөгч — ажигла, ойлго, тусал</div>
+    </div>
+    <div class="hud">
+      <div class="stat"><small>Оноо</small><strong id="score">0</strong></div>
+      <div class="stat"><small>Хэрэг</small><strong id="caseNo">1 / 4</strong></div>
+      <div class="stat"><small>Сэжүүр</small><strong id="clueCount">0 / 0</strong></div>
+    </div>
+  </header>
+
+  <div class="steps" id="steps">
+    <div class="step" data-s="0"><i>1</i>Хэрэг нээх</div>
+    <div class="step" data-s="1"><i>2</i>Сэжүүр цуглуулах</div>
+    <div class="step" data-s="2"><i>3</i>Шалтгаан олох</div>
+    <div class="step" data-s="3"><i>4</i>Шийдвэр гаргах</div>
+    <div class="step" data-s="4"><i>5</i>Хэрэг дуусгах</div>
+  </div>
+
+  <main class="board">
+    <!-- ЗҮҮН: мөрдөгчийн өрөө -->
+    <section class="room-wrap">
+      <div class="room-head"><span id="roomTitle">Мөрдөгчийн өрөө</span><span class="hint" id="roomHint">Объект дээр дарж сэжүүр олоорой</span></div>
+      <div class="room" id="room">
+        <div class="window"></div><div class="lamp"></div><div class="floor"></div>
+        <div id="hotspots"></div>
+      </div>
+      <div class="notebook">
+        <div class="nb-head">📓 Мөрдөгчийн тэмдэглэл</div>
+        <ul id="clues"><li class="empty">Одоогоор сэжүүр алга…</li></ul>
+      </div>
+    </section>
+
+    <!-- БАРУУН: хүний мэдээлэл -->
+    <aside class="profile">
+      <div class="avatar" id="avatar">🙂</div>
+      <h2 id="pName">—</h2>
+      <div class="tags" id="pTags"></div>
+      <div class="meter"><small>Сэтгэл санааны байдал</small><div class="track"><i id="mood"></i></div></div>
+      <div class="meter"><small>Итгэл (rapport)</small><div class="track"><i id="trust" class="green"></i></div></div>
+      <div class="case-text" id="caseText"></div>
+    </aside>
+  </main>
+
+  <!-- ДООД: үйлдлийн хэсэг -->
+  <section class="actions">
+    <div class="dialog" id="dialog">Хэрэг ачааллаж байна…</div>
+    <div class="btns" id="btns"></div>
+  </section>
+
+  <section class="table">
+    <div class="row head"><span>ХЭРЭГ ▾</span><span>СЭЖҮҮР</span><span>ОНОО</span><span>ҮР ДҮН</span></div>
+    <div id="log"><div class="empty">Шийдсэн хэрэг алга.</div></div>
+  </section>
+  <p class="note">⚠ Энэ тоглоом нь онош тавих зорилгогүй. Бодит амьдралд сэтгэл зүйн хүндрэл тулгарвал мэргэжлийн сэтгэл зүйчид хандаарай.</p>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="detective.js"></script>
+</body>
+</html>
